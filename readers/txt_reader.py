@@ -27,12 +27,12 @@ def read_body_line(line):
 
 def transform_entry(entry):
     return {
-        "department": entry["DEPARTMENT"],
-        "processor": entry["PROCESSOR"],
-        "bin": entry["BIN"],
-        "category": entry["TYPE"],
-        "value": entry["READING"],
-        "timestamp": entry["TIMESTAMP"]
+        "department": entry.get("DEPARTMENT"),
+        "processor": entry.get("PROCESSOR"),
+        "bin": entry.get("BIN"),
+        "category": entry.get("TYPE"),
+        "value": entry.get("READING"),
+        "timestamp": entry.get("TIMESTAMP")
     }
 
 
@@ -40,7 +40,7 @@ def read_txt(file_path) -> Generator[dict[str, Any], dict[str, Any]]:
     header = {}
     in_header = True
 
-    with open(file_path) as f:
+    with open(file_path, "r") as f:
         for line_number, raw_line in enumerate(f, start=1):
             line = raw_line.strip()
 

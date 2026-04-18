@@ -1,4 +1,4 @@
-from typing import Generator, Any
+from .reader_type import ReaderType
 
         
 def parse_key_value(token: str):
@@ -24,6 +24,7 @@ def read_body_line(line):
         key, value = parse_key_value(pair)
         if key:
             record[key] = value
+    return record
 
 def transform_entry(entry):
     return {
@@ -36,7 +37,7 @@ def transform_entry(entry):
     }
 
 
-def read_txt(file_path) -> Generator[dict[str, Any], dict[str, Any]]:
+def read_txt(file_path) -> ReaderType:
     header = {}
     in_header = True
 

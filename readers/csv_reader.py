@@ -1,5 +1,5 @@
 import csv
-from typing import Generator, Any
+from .reader_type import ReaderType
 
 
 def transform_row(row):
@@ -12,7 +12,7 @@ def transform_row(row):
         "timestamp": row.get("timestamp")
     }
 
-def read_csv(file_path) -> Generator[dict[str, Any], dict[str, Any]]:
+def read_csv(file_path) -> ReaderType:
     with open(file_path, "r", newline="") as f:
         reader = csv.DictReader(f)
         for line_number, row in enumerate(reader, start=1):

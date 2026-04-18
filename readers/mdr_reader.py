@@ -1,5 +1,5 @@
 import json
-from typing import Generator, Any
+from .reader_type import ReaderType
 
 
 def get_header(data):
@@ -16,7 +16,7 @@ def transform_entry(entry):
         "value": entry.get("value"),
     }
 
-def read_mdr(file_path) -> Generator[dict[str, Any], dict[str, Any]]:
+def read_mdr(file_path) -> ReaderType:
     with open(file_path, "r") as f:
         json_data = json.load(f)
 

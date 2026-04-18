@@ -3,7 +3,7 @@ from typing import Generator, Any
 
 def transform_row(row):
     return {
-        "department": "SA",
+        "department": row["department"],
         "processor": row["processor"],
         "bin": row["bin"],
         "category": row["classification"],
